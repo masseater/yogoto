@@ -1,16 +1,21 @@
 {
-  "name": "@masseater.dev/yogoto-protocol",
+  "name": "yogoto-protocol",
   "version": "0.0.0",
   "private": true,
   "description": "Types exchanged between yogoto's screens and its Tauri side, and the song.json shape; Rust types are generated from them.",
   "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
   "exports": {
     ".": "./src/entities/song/index.ts"
   },
   "dependencies": {
+    "@r_masseater/masseater-utils": "catalog:",
     "effect": "catalog:stack"
   },
   "devDependencies": {
+    "@types/node": "catalog:",
     "vite-plus": "catalog:stack"
   }
 }

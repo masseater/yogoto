@@ -1,4 +1,4 @@
-# @masseater.dev/audio-fetch
+# audio-fetch
 
 This workspace is a Rust library that downloads only the audio from YouTube, Niconico and SoundCloud. It calls each site's API directly and saves the original audio without re-encoding it.
 

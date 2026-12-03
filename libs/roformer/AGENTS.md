@@ -1,4 +1,4 @@
-# @masseater.dev/roformer
+# roformer
 
 This workspace is a Rust library that runs BS-RoFormer source separation models. It reads the PyTorch checkpoints published by the community directly, without converting them.
 
