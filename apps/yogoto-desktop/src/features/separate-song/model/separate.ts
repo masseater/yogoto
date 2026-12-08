@@ -2,8 +2,8 @@ import { Array as Arr, Effect, Option, pipe } from "effect";
 import { Atom, AtomRegistry } from "effect/reactivity";
 import type { ModelInfo } from "yogoto-protocol";
 
-import { jobsAtom } from "#/entities/job/index.ts";
 import { separateSong } from "#/shared/api/index.ts";
+import { jobsAtom } from "#/shared/job/index.ts";
 import { runtime } from "#/shared/lib/index.ts";
 
 export type SeparateOrder = Readonly<{ songId: string; model: string }>;

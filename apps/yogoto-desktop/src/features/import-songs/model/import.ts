@@ -1,8 +1,8 @@
 import { Array as Arr, Effect, String as Str, pipe } from "effect";
 import { Atom, AtomRegistry } from "effect/reactivity";
 
-import { jobsAtom } from "#/entities/job/index.ts";
 import { chooseAudioFiles, importSong } from "#/shared/api/index.ts";
+import { jobsAtom } from "#/shared/job/index.ts";
 import { runtime } from "#/shared/lib/index.ts";
 
 /** @internal */
