@@ -4,7 +4,7 @@ import { followColorScheme } from "@r_masseater/masseater-utils/ui/color-scheme"
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
-import { LibraryPage } from "#/pages/library/index.ts";
+import { LibraryPage } from "#/app/library/index.ts";
 
 startScreenTelemetry("yogoto-screen");
 

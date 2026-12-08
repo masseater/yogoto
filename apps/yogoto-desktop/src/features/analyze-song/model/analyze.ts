@@ -1,8 +1,8 @@
 import { Effect } from "effect";
 import { AtomRegistry } from "effect/reactivity";
 
-import { jobsAtom } from "#/entities/job/index.ts";
 import { analyzeSong } from "#/shared/api/index.ts";
+import { jobsAtom } from "#/shared/job/index.ts";
 import { runtime } from "#/shared/lib/index.ts";
 
 /** @internal */
