@@ -1,22 +1,27 @@
 import { Schema } from "effect";
 
+/** @hime5 yogoto-protocol.song.manifest-filename */
 export const SONG_MANIFEST = "song.json";
 
+/** @hime5 yogoto-protocol.song.url-origin */
 export const UrlOriginSchema = Schema.Struct({
   kind: Schema.Literal("url"),
   url: Schema.String,
   route: Schema.String,
 }).annotate({ identifier: "UrlOrigin" });
 
+/** @hime5 yogoto-protocol.song.file-origin */
 export const FileOriginSchema = Schema.Struct({
   kind: Schema.Literal("file"),
   name: Schema.String,
 }).annotate({ identifier: "FileOrigin" });
 
+/** @hime5 yogoto-protocol.song.origin */
 export const OriginSchema = Schema.Union([UrlOriginSchema, FileOriginSchema]).annotate({
   identifier: "Origin",
 });
 
+/** @hime5 yogoto-protocol.song.source */
 export const SongSourceSchema = Schema.Struct({
   id: Schema.String,
   origin: OriginSchema,
@@ -27,11 +32,13 @@ export const SongSourceSchema = Schema.Struct({
   addedAt: Schema.Int,
 }).annotate({ identifier: "SongSource" });
 
+/** @hime5 yogoto-protocol.song.stem-file */
 export const StemFileSchema = Schema.Struct({
   stem: Schema.String,
   file: Schema.String,
 }).annotate({ identifier: "StemFile" });
 
+/** @hime5 yogoto-protocol.song.separation */
 export const SeparationSchema = Schema.Struct({
   id: Schema.String,
   source: Schema.String,
@@ -43,17 +50,20 @@ export const SeparationSchema = Schema.Struct({
   createdAt: Schema.Int,
 }).annotate({ identifier: "Separation" });
 
+/** @hime5 yogoto-protocol.song.bar */
 export const BarSchema = Schema.Struct({
   beat: Schema.Int,
   beats: Schema.Int,
 }).annotate({ identifier: "Bar" });
 
+/** @hime5 yogoto-protocol.song.key-span */
 export const KeySpanSchema = Schema.Struct({
   bar: Schema.Int,
   bars: Schema.Int,
   key: Schema.String,
 }).annotate({ identifier: "KeySpan" });
 
+/** @hime5 yogoto-protocol.song.analysis */
 export const AnalysisSchema = Schema.Struct({
   source: Schema.String,
   separation: Schema.NullOr(Schema.String),
@@ -65,6 +75,7 @@ export const AnalysisSchema = Schema.Struct({
   createdAt: Schema.Int,
 }).annotate({ identifier: "Analysis" });
 
+/** @hime5 yogoto-protocol.song.song */
 export const SongSchema = Schema.Struct({
   id: Schema.String,
   title: Schema.String,

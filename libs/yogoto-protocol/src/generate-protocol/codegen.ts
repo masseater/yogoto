@@ -23,9 +23,11 @@ import {
   UrlOriginSchema,
 } from "#/song/index.ts";
 
+/** @hime5 yogoto-protocol.codegen.output-path */
 const OUTPUT = new URL("../../../../apps/yogoto-desktop/src-tauri/src/protocol.rs", import.meta.url)
   .pathname;
 
+/** @hime5 yogoto-protocol.codegen.outputs */
 const outputs = [
   {
     output: OUTPUT,
@@ -54,11 +56,15 @@ const outputs = [
   },
 ];
 
+/** @hime5 yogoto-protocol.codegen.command */
 const command = Command.make(
   "codegen",
   { check: Flag.Boolean("check").pipe(Flag.withDefault(false)) },
   ({ check }) => Effect.asVoid(syncRust(outputs, { check })),
 );
 
-/** @internal */
+/**
+ * @hime5 yogoto-protocol.codegen.runner
+ * @internal
+ */
 export const codegen = Command.run(command, { version: "0.0.0" });
