@@ -25,8 +25,8 @@ const FIRST = 0;
 /** @hime5 yogoto-desktop.fetch-cuda.host.next-offset */
 const NEXT = 1;
 
-/** @hime5 yogoto-desktop.fetch-cuda.host.path-env-pattern */
-const SEARCH_PATH = /^path$/iu;
+/** @hime5 yogoto-desktop.fetch-cuda.host.path-env-name */
+const SEARCH_PATH = "path";
 
 /**
  * @hime5 yogoto-desktop.fetch-cuda.toolkit-paths
@@ -107,7 +107,7 @@ const withSearchPath = (
 ): Readonly<Record<string, string>> => {
   const key = pipe(
     Rec.keys(env),
-    Arr.findFirst((name) => SEARCH_PATH.test(name)),
+    Arr.findFirst((name) => Str.toLowerCase(name) === SEARCH_PATH),
     Option.getOrElse(() => "PATH"),
   );
   const rest = pipe(
