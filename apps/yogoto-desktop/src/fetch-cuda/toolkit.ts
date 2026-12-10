@@ -97,6 +97,16 @@ export const toolkitOf = Effect.fn("cuda.toolkit")(function* toolkitOf(
   return { toolkit: path.join(cache.directory, "toolkit"), manifest };
 });
 
+/** @hime5 yogoto-desktop.fetch-cuda.lib-prefix */
+const LIB_PREFIX = "lib";
+
+const withoutLibPrefix = (library: string): string => {
+  if (Str.startsWith(LIB_PREFIX)(library)) {
+    return Str.slice(LIB_PREFIX.length)(library);
+  }
+  return library;
+};
+
 const runtimeOf =
   (platform: Platform) =>
   (name: string): Option.Option<string> =>
@@ -104,9 +114,7 @@ const runtimeOf =
       Option.some(name),
       Option.filter(Str.includes(platform.extension)),
       Option.flatMap((library) =>
-        Arr.findFirst(RUNTIME, ({ prefix }) =>
-          Str.startsWith(prefix)(Str.replace(/^lib/u, "")(library)),
-        ),
+        Arr.findFirst(RUNTIME, ({ prefix }) => Str.startsWith(prefix)(withoutLibPrefix(library))),
       ),
       Option.map(({ component }) => component),
     );
