@@ -90,7 +90,7 @@ const started = ({ deck, mix, from, onTick }: Start): Running => {
   const ticking = Effect.sync(() => {
     onTick(context.currentTime - origin);
   });
-  const fiber = Effect.runFork(Effect.repeat(ticking, Schedule.spaced(TICK)));
+  const fiber = ticking.pipe(Effect.repeat(Schedule.spaced(TICK)), Effect.runFork);
   return {
     remix: (next): void => {
       for (const voice of voices) {

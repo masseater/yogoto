@@ -22,7 +22,8 @@ const command = Command.make(
 );
 
 export const runWithCuda = (): void => {
-  runMainWith({ serviceName: "with-cuda", services: Digest.layerWebCrypto })(
-    Command.run(command, { version: "0.0.0" }),
+  command.pipe(
+    Command.run({ version: "0.0.0" }),
+    runMainWith({ serviceName: "with-cuda", services: Digest.layerWebCrypto }),
   );
 };
