@@ -1,6 +1,5 @@
-@import "tailwindcss";
-@import "tw-animate-css";
-@import "@r_masseater/masseater-utils/ui/theme.css";
+@import "@r_masseater/react-ui/styles.css";
+@import "@r_masseater/react-ui/theme.css";
 
 @source "../node_modules/@r_masseater/desktop-shell/media-notes/src";
 

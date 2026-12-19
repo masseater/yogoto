@@ -1,4 +1,4 @@
-import { Array as Arr, Effect, Option, String as Str, pipe } from "effect";
+import { Array as Arr, Effect, Number as Num, Option, String as Str, pipe } from "effect";
 import { HttpClient } from "effect/http";
 import { Atom } from "effect/reactivity";
 
@@ -40,11 +40,10 @@ const peaksOf = (buffer: AudioBuffer): readonly number[] => {
   const size = Math.max(STEP, Math.floor(buffer.length / BUCKETS));
   const channels = Arr.makeBy(buffer.numberOfChannels, (channel) => buffer.getChannelData(channel));
   return Arr.makeBy(BUCKETS, (bucket) =>
-    Math.max(
-      ...pipe(
-        channels,
-        Arr.map((samples) => peakIn(samples, bucket, size)),
-      ),
+    pipe(
+      channels,
+      Arr.map((samples) => peakIn(samples, bucket, size)),
+      Arr.max(Num.Order),
     ),
   );
 };
